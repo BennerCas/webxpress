@@ -46,6 +46,39 @@
     <style>
         :root {
             --ease-antigravity: cubic-bezier(0.22, 1, 0.36, 1);
+            color-scheme: dark;
+        }
+
+        /* Scrollbar oscuro y sofisticado (Antigravity Tech) */
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 229, 255, 0.42) #020916;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020916;
+            border-left: 1px solid rgba(0, 229, 255, 0.08);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(0, 229, 255, 0.45) 0%, rgba(37, 99, 235, 0.58) 100%);
+            border-radius: 9999px;
+            border: 2px solid #020916;
+            box-shadow: inset 0 0 6px rgba(0, 229, 255, 0.35);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #00e5ff 0%, #38bdf8 100%);
+            border: 2px solid #020916;
+        }
+
+        ::-webkit-scrollbar-corner {
+            background: #020916;
         }
 
         .glass-panel {
