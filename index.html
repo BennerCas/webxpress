@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Express S/ 50 | Entrega Hoy — HUMAN AI SYNERGY by Benner Castillo</title>
+    <meta name="description" content="Páginas web express para emprendedores por solo S/ 50 o US$ 15. Entrega el mismo día, adaptada a celular, botón de WhatsApp y opción de App Android por S/ 95.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 120'%3E%3Crect x='20' y='12' width='96' height='96' rx='26' fill='%2305152b' stroke='%2300e5ff' stroke-width='4'/%3E%3Cpath d='M34 42 L44.5 78 L56.5 52 L66 74' fill='none' stroke='%2300e5ff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M84 31 L65 62 H77 L70 89 L99 54 H84.5 L94 31 Z' fill='%23ffb800'/%3E%3C/svg%3E">
+
+    <!-- Tipografías modernas: Plus Jakarta Sans (Display), Inter (UI) y JetBrains Mono (Datos/Precios) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        techDark: '#020916',
+                        techCard: '#07172d',
+                        neonCyan: '#00e5ff',
+                        amberBadge: '#ffb800',
+                        waGreen: '#22c55e',
+                        yapePurple: '#742284',
+                    },
+                    boxShadow: {
+                        'cyan-glow': '0 18px 45px -12px rgba(0, 229, 255, 0.28)',
+                        'amber-glow': '0 14px 32px -8px rgba(255, 184, 0, 0.4)',
+                        'wa-glow': '0 14px 34px -8px rgba(34, 197, 94, 0.42)',
+                        'android-glow': '0 18px 45px -12px rgba(16, 185, 129, 0.3)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --ease-antigravity: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-panel {
+            background: linear-gradient(155deg, rgba(10, 28, 54, 0.74) 0%, rgba(4, 14, 30, 0.86) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(0, 229, 255, 0.18);
+            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: linear-gradient(160deg, rgba(11, 31, 60, 0.62) 0%, rgba(5, 16, 34, 0.78) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+            transition: transform 0.35s var(--ease-antigravity), border-color 0.35s var(--ease-antigravity), box-shadow 0.35s var(--ease-antigravity);
+            will-change: transform;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 229, 255, 0.42);
+            box-shadow: 0 28px 56px -14px rgba(0, 229, 255, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        }
+
+        /* Escenario 3D para los 3 dispositivos */
+        .spatial-stage {
+            perspective: 1400px;
+        }
+
+        .device-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.45s var(--ease-antigravity);
+            will-change: transform;
+        }
+
+        @media (min-width: 1024px) {
+            .device-laptop-tilt {
+                transform: rotateY(6deg) rotateX(2.5deg);
+            }
+            .device-laptop-tilt:hover {
+                transform: rotateY(0deg) rotateX(0deg) translateY(-8px) scale(1.02);
+            }
+            .device-tablet-tilt {
+                transform: translateZ(16px) rotateX(2deg);
+            }
+            .device-tablet-tilt:hover {
+                transform: translateZ(28px) rotateX(0deg) translateY(-10px) scale(1.03);
+            }
+            .device-phone-tilt {
+                transform: rotateY(-7deg) rotateX(2.5deg) translateZ(22px);
+            }
+            .device-phone-tilt:hover {
+                transform: rotateY(0deg) rotateX(0deg) translateZ(34px) translateY(-10px) scale(1.04);
+            }
+        }
+
+        @keyframes floatWeightless {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .float-slow {
+            animation: floatWeightless 5.5s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .float-slow-delayed {
+            animation: floatWeightless 6.2s ease-in-out 1.2s infinite;
+            will-change: transform;
+        }
+
+        .text-shimmer {
+            background: linear-gradient(110deg, #cffafe 0%, #00e5ff 35%, #38bdf8 65%, #e0f2fe 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .float-slow,
+            .float-slow-delayed {
+                animation: none !important;
+            }
+            .glass-card,
+            .device-3d,
+            .device-laptop-tilt,
+            .device-tablet-tilt,
+            .device-phone-tilt {
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-techDark text-slate-100 font-sans antialiased selection:bg-neonCyan selection:text-techDark overflow-x-clip relative">
+
+    <!-- =========================================================
+         FONDO ESPACIAL CON PARALLAX Y CIRCUITOS
+         ========================================================= -->
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+        <div class="js-parallax-bg-slow absolute -top-36 left-1/2 -translate-x-1/2 w-[85vw] max-w-4xl h-[26rem] bg-cyan-500/15 blur-[110px] rounded-full"></div>
+        <div class="js-parallax-bg-fast absolute top-[38%] -left-32 w-96 h-96 bg-blue-600/15 blur-[100px] rounded-full"></div>
+        <div class="js-parallax-bg-slow absolute bottom-0 -right-24 w-[28rem] h-[28rem] bg-cyan-400/10 blur-[110px] rounded-full"></div>
+
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(0,229,255,0.08),transparent_55%)]"></div>
+        <svg class="js-parallax-grid absolute -top-10 left-0 w-full h-[115%] opacity-[0.16]" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <pattern id="circuit-grid" width="160" height="160" patternUnits="userSpaceOnUse">
+                    <path d="M 0 40 L 40 40 L 60 60 L 110 60" fill="none" stroke="#00e5ff" stroke-width="1" stroke-opacity="0.45"/>
+                    <circle cx="110" cy="60" r="2.5" fill="#00e5ff" fill-opacity="0.7"/>
+                    <path d="M 160 120 L 120 120 L 100 100 L 50 100" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.35"/>
+                    <circle cx="50" cy="100" r="2.5" fill="#38bdf8" fill-opacity="0.6"/>
+                    <path d="M 80 0 L 80 28 L 95 43" fill="none" stroke="#00e5ff" stroke-width="0.8" stroke-opacity="0.3"/>
+                    <circle cx="95" cy="43" r="2" fill="#00e5ff" fill-opacity="0.5"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#circuit-grid)"/>
+        </svg>
+    </div>
+
+    <!-- =========================================================
+         BARRA SUPERIOR DE URGENCIA / CUPOS LIMITADOS
+         ========================================================= -->
+    <div class="bg-gradient-to-r from-cyan-950/90 via-slate-900/95 to-cyan-950/90 border-b border-cyan-500/20 px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-cyan-100">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-amberBadge">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberBadge"></span>
+                </span>
+                Cupos limitados por día
+            </span>
+            <span class="hidden sm:inline text-slate-600">|</span>
+            <span>Entrega el mismo día con tu material completo • Web <strong class="text-white">S/ 50</strong> o con App Android <strong class="text-emerald-300">S/ 95</strong></span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         NAVEGACIÓN PRINCIPAL STICKY
+         ========================================================= -->
+    <header class="sticky top-0 z-40 bg-techDark/75 backdrop-blur-xl border-b border-cyan-500/15">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#inicio" class="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-neonCyan rounded-xl shrink-0" aria-label="WebXpress Inicio">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 132" class="h-10 sm:h-11 w-auto group-hover:scale-[1.02] transition-transform duration-300" role="img" aria-label="Logo animado WebXpress">
+                    <defs>
+                        <linearGradient id="wxh-cyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="55%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+                        <linearGradient id="wxh-frame" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#ffb800"/></linearGradient>
+                        <linearGradient id="wxh-amber" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#ffb800"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+                        <linearGradient id="wxh-press" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#00e5ff"/></linearGradient>
+                        <filter id="wxh-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                        <filter id="wxh-aglow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    </defs>
+                    <style>
+                        .wxh-frame { stroke-dasharray: 420; stroke-dashoffset: 420; animation: wxh-draw 1.1s cubic-bezier(0.22,1,0.36,1) forwards, wxh-pulse 3.2s ease-in-out 1.1s infinite; }
+                        .wxh-w { stroke-dasharray: 220; stroke-dashoffset: 220; animation: wxh-draw 1.1s cubic-bezier(0.22,1,0.36,1) 0.15s forwards; }
+                        .wxh-bolt { transform-origin: 78px 60px; opacity: 0; animation: wxh-pop 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.55s forwards, wxh-boltPulse 2.8s ease-in-out 1.2s infinite; }
+                        .wxh-node { opacity: 0; animation: wxh-nodeBlink 3.2s ease-in-out 0.8s infinite; }
+                        .wxh-speed1 { animation: wxh-dash 1.8s ease-in-out infinite; }
+                        .wxh-speed2 { animation: wxh-dash 1.8s ease-in-out 0.25s infinite; }
+                        .wxh-speed3 { animation: wxh-dash 1.8s ease-in-out 0.5s infinite; }
+                        @keyframes wxh-draw { to { stroke-dashoffset: 0; } }
+                        @keyframes wxh-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.72; } }
+                        @keyframes wxh-pop { 0% { opacity: 0; transform: scale(0.55) translateY(-6px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+                        @keyframes wxh-boltPulse { 0%,72%,100% { transform: scale(1); } 82% { transform: scale(1.09); } 90% { transform: scale(0.98); } }
+                        @keyframes wxh-nodeBlink { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+                        @keyframes wxh-dash { 0% { transform: translateX(-6px); opacity: 0.15; } 45% { transform: translateX(3px); opacity: 0.95; } 100% { transform: translateX(-6px); opacity: 0.15; } }
+                        @media (prefers-reduced-motion: reduce) { .wxh-frame,.wxh-w,.wxh-bolt,.wxh-node,.wxh-speed1,.wxh-speed2,.wxh-speed3 { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; } }
+                    </style>
+                    <g transform="translate(6, 6)">
+                        <g stroke="#00e5ff" stroke-linecap="round" stroke-width="3">
+                            <line class="wxh-speed1" x1="3" y1="44" x2="15" y2="44" opacity="0.8"/>
+                            <line class="wxh-speed2" x1="0" y1="60" x2="14" y2="60" stroke="#ffb800"/>
+                            <line class="wxh-speed3" x1="5" y1="76" x2="16" y2="76" opacity="0.7"/>
+                        </g>
+                        <rect x="20" y="12" width="96" height="96" rx="26" fill="#05152b" stroke="url(#wxh-frame)" stroke-width="3.5" class="wxh-frame" filter="url(#wxh-glow)"/>
+                        <path d="M36 28 H52 L58 34" fill="none" stroke="#00e5ff" stroke-opacity="0.28" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle cx="58" cy="34" r="2.5" fill="#00e5ff" class="wxh-node"/>
+                        <path d="M98 92 H84 L78 86" fill="none" stroke="#ffb800" stroke-opacity="0.32" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle cx="78" cy="86" r="2.5" fill="#ffb800" class="wxh-node"/>
+                        <path class="wxh-w" d="M34 42 L44.5 78 L56.5 52 L66 74" fill="none" stroke="url(#wxh-cyan)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wxh-glow)"/>
+                        <path class="wxh-bolt" d="M84 31 L65 62 H77 L70 89 L99 54 H84.5 L94 31 Z" fill="url(#wxh-amber)" filter="url(#wxh-aglow)"/>
+                        <circle cx="101" cy="27" r="4" fill="#00e5ff" class="wxh-node" filter="url(#wxh-glow)"/>
+                    </g>
+                    <g>
+                        <text x="146" y="80" font-family="Inter, system-ui, sans-serif" font-size="54" font-weight="900" letter-spacing="-1.8">
+                            <tspan fill="#f8fafc">WEB</tspan><tspan fill="url(#wxh-amber)" filter="url(#wxh-aglow)">X</tspan><tspan fill="url(#wxh-press)">PRESS</tspan>
+                        </text>
+                        <text x="148" y="106" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="3.5" fill="#7dd3fc">HUMAN AI SYNERGY</text>
+                        <rect x="334" y="96" width="84" height="15" rx="7.5" fill="url(#wxh-amber)"/>
+                        <text x="376" y="106.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="900" letter-spacing="0.8" fill="#020b18">ENTREGA HOY</text>
+                    </g>
+                </svg>
+            </a>
+
+            <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
+                <a href="#vista-previa" class="hover:text-neonCyan transition-colors duration-300">Demo en Vivo</a>
+                <a href="#beneficios" class="hover:text-neonCyan transition-colors duration-300">¿Qué incluye?</a>
+                <a href="#app-android" class="hover:text-emerald-400 transition-colors duration-300">App Android</a>
+                <a href="#como-funciona" class="hover:text-neonCyan transition-colors duration-300">Cómo funciona</a>
+                <a href="#sobre-benner" class="hover:text-neonCyan transition-colors duration-300">Sobre Benner</a>
+                <a href="#faq" class="hover:text-neonCyan transition-colors duration-300">Preguntas</a>
+            </nav>
+
+            <!-- Botón CTA WhatsApp en Header (Mensaje #1 único) -->
+            <a href="https://wa.me/51990085118?text=Hola%20Benner%2C%20te%20escribo%20desde%20el%20men%C3%BA%20principal%20de%20Web%20Express.%20Quisiera%20consultar%20si%20a%C3%BAn%20tienes%20cupo%20disponible%20para%20hoy."
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-waGreen hover:bg-green-400 text-slate-950 font-bold text-xs sm:text-sm shadow-wa-glow transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.02c0 1.766.462 3.49 1.34 5.01L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.526 0 10.022-4.496 10.022-10.021C22.057 6.495 17.56 2 12.031 2zm5.847 14.287c-.246.693-1.434 1.326-1.99 1.41-.513.077-1.178.109-1.903-.122-.442-.141-1.01-.328-1.737-.642-3.058-1.321-5.055-4.407-5.208-4.611-.153-.205-1.242-1.653-1.242-3.153 0-1.501.786-2.238 1.065-2.543.279-.306.609-.382.812-.382.203 0 .406.002.584.011.188.009.439-.071.688.526.254.611.864 2.111.94 2.264.076.153.127.331.025.535-.102.204-.153.331-.305.509-.152.178-.321.397-.458.533-.152.153-.311.319-.133.625.178.305.792 1.307 1.701 2.118 1.169 1.043 2.154 1.366 2.459 1.519.305.153.483.127.661-.077.178-.204.762-.891.965-1.196.203-.306.407-.255.686-.153.279.102 1.778.839 2.083.992.305.153.508.229.584.356.077.127.077.738-.169 1.431z"/>
+                </svg>
+                <span>WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <!-- =========================================================
+             SECCIÓN HERO
+             ========================================================= -->
+        <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-4xl mx-auto relative">
+                    <div class="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-2xl glass-panel text-xs font-semibold text-cyan-200 absolute -left-8 top-12 float-slow pointer-events-none" aria-hidden="true">
+                        <span class="w-2 h-2 rounded-full bg-waGreen"></span>
+                        <span>Mobile-First 100%</span>
+                    </div>
+                    <div class="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-2xl glass-panel text-xs font-semibold text-amber-200 absolute -right-8 top-24 float-slow-delayed pointer-events-none" aria-hidden="true">
+                        <span>⚡</span>
+                        <span>Publicada Hoy</span>
+                    </div>
+
+                    <!-- Isotipo animado WebXpress en Hero -->
+                    <div class="js-hero-reveal flex justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 120" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_10px_25px_rgba(0,229,255,0.28)]" role="img" aria-label="Isotipo animado WebXpress">
+                            <defs>
+                                <linearGradient id="wxi-cyan" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="55%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+                                <linearGradient id="wxi-frame" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e5ff"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#ffb800"/></linearGradient>
+                                <linearGradient id="wxi-amber" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#ffb800"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+                            </defs>
+                            <g transform="translate(2, 0)">
+                                <g stroke="#00e5ff" stroke-linecap="round" stroke-width="3">
+                                    <line class="wxh-speed1" x1="3" y1="44" x2="15" y2="44" opacity="0.8"/>
+                                    <line class="wxh-speed2" x1="0" y1="60" x2="14" y2="60" stroke="#ffb800"/>
+                                    <line class="wxh-speed3" x1="5" y1="76" x2="16" y2="76" opacity="0.7"/>
+                                </g>
+                                <rect x="20" y="12" width="96" height="96" rx="26" fill="#05152b" stroke="url(#wxi-frame)" stroke-width="3.5" class="wxh-frame"/>
+                                <path class="wxh-w" d="M34 42 L44.5 78 L56.5 52 L66 74" fill="none" stroke="url(#wxi-cyan)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path class="wxh-bolt" d="M84 31 L65 62 H77 L70 89 L99 54 H84.5 L94 31 Z" fill="url(#wxi-amber)"/>
+                                <circle cx="101" cy="27" r="4" fill="#00e5ff" class="wxh-node"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="js-hero-reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-md">
+                        <span>🚀</span>
+                        <span>Soluciones digitales rápidas para emprendedores</span>
+                    </div>
+
+                    <h1 class="js-hero-reveal font-display tracking-tight leading-tight">
+                        <span class="block text-xl sm:text-3xl lg:text-4xl font-bold text-slate-200">
+                            ¿Tu negocio aún no tiene página web?
+                        </span>
+                        <span class="block mt-2 text-5xl sm:text-7xl lg:text-8xl font-extrabold text-shimmer drop-shadow-[0_12px_35px_rgba(0,229,255,0.22)]">
+                            WEB EXPRESS
+                        </span>
+                    </h1>
+
+                    <div class="js-hero-reveal mt-7 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+                        <div class="glass-panel flex items-baseline gap-3 px-7 py-3.5 rounded-2xl shadow-cyan-glow">
+                            <span class="font-mono text-4xl sm:text-6xl font-extrabold text-neonCyan tracking-tight">S/ 50</span>
+                            <span class="font-mono text-sm sm:text-base font-bold text-slate-200 bg-slate-900/90 px-3 py-1 rounded-lg border border-cyan-500/25">
+                                o US$ 15
+                            </span>
+                        </div>
+
+                        <div class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-amberBadge to-yellow-300 text-slate-950 font-display font-extrabold text-lg sm:text-2xl tracking-wide shadow-amber-glow float-slow">
+                            <span>⚡</span>
+                            <span>ENTREGA HOY</span>
+                        </div>
+                    </div>
+
+                    <p class="js-hero-reveal mt-7 text-base sm:text-xl text-cyan-100/90 font-normal max-w-2xl mx-auto leading-relaxed">
+                        Tú me pasas tus <strong class="font-semibold text-white">datos, fotos y servicios</strong>, y yo te entrego tu web publicada con botón de WhatsApp, <strong class="font-semibold text-neonCyan">lista para compartir en un solo enlace</strong> con tus clientes.
+                    </p>
+
+                    <div class="js-hero-reveal mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-300">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-waGreen shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            1 página profesional adaptada a celular
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-waGreen shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Servicios, fotos, ubicación y redes
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Opcional: Versión App Android por S/ 95
+                        </span>
+                    </div>
+
+                    <p class="js-hero-reveal mt-3 text-xs text-slate-400">
+                        *Nota transparente: No incluye dominio propio (.com/.pe) ni hosting privado; se entrega publicada en un enlace listo para compartir.
+                    </p>
+
+                    <div class="js-hero-reveal mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <!-- Botón CTA WhatsApp en Hero (Mensaje #2 único) -->
+                        <a href="https://wa.me/51990085118?text=Hola%20Benner%2C%20vi%20tu%20p%C3%A1gina%20de%20Web%20Express%20(S%2F%2050%20-%20Entrega%20Hoy)%20y%20quiero%20empezar%20la%20web%20de%20mi%20negocio."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-waGreen hover:bg-green-400 text-slate-950 font-display font-extrabold text-base sm:text-lg shadow-wa-glow transition-all duration-300 hover:-translate-y-1 active:scale-95">
+                            <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.02c0 1.766.462 3.49 1.34 5.01L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.526 0 10.022-4.496 10.022-10.021C22.057 6.495 17.56 2 12.031 2zm5.847 14.287c-.246.693-1.434 1.326-1.99 1.41-.513.077-1.178.109-1.903-.122-.442-.141-1.01-.328-1.737-.642-3.058-1.321-5.055-4.407-5.208-4.611-.153-.205-1.242-1.653-1.242-3.153 0-1.501.786-2.238 1.065-2.543.279-.306.609-.382.812-.382.203 0 .406.002.584.011.188.009.439-.071.688.526.254.611.864 2.111.94 2.264.076.153.127.331.025.535-.102.204-.153.331-.305.509-.152.178-.321.397-.458.533-.152.153-.311.319-.133.625.178.305.792 1.307 1.701 2.118 1.169 1.043 2.154 1.366 2.459 1.519.305.153.483.127.661-.077.178-.204.762-.891.965-1.196.203-.306.407-.255.686-.153.279.102 1.778.839 2.083.992.305.153.508.229.584.356.077.127.077.738-.169 1.431z"/>
+                            </svg>
+                            <span>WhatsApp 990 085 118</span>
+                        </a>
+
+                        <a href="#vista-previa"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full glass-panel hover:border-neonCyan/60 text-cyan-200 font-bold text-base transition-all duration-300 hover:-translate-y-1">
+                            <span>✨ Diseñar mi vista previa en vivo</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- =========================================================
+                     DEMO INTERACTIVA REAL MULTIDISPOSITIVO
+                     ========================================================= -->
+                <div id="vista-previa" class="mt-16 sm:mt-20 scroll-mt-24">
+                    <div class="glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-neonCyan/60 to-transparent" aria-hidden="true"></div>
+
+                        <!-- Panel de personalización interactivo -->
+                        <div class="max-w-4xl mx-auto text-center mb-10">
+                            <span class="text-xs font-bold uppercase tracking-widest text-neonCyan">Estudio de Vista Previa Real</span>
+                            <h2 class="mt-1.5 text-2xl sm:text-3xl font-display font-extrabold text-white">
+                                Personaliza tu negocio y mira diseños reales en 3 dispositivos
+                            </h2>
+                            <p class="mt-1.5 text-xs sm:text-sm text-slate-400">
+                                Cambia el nombre, el rubro, el eslogan y la paleta de color. Cada rubro genera una estructura visual real distinta.
+                            </p>
+
+                            <div class="mt-6 grid grid-cols-1 sm:grid-cols-12 gap-3 text-left">
+                                <div class="sm:col-span-4">
+                                    <label for="previewBusinessName" class="block text-[11px] font-semibold uppercase tracking-wider text-cyan-300 mb-1">Nombre de tu negocio</label>
+                                    <input id="previewBusinessName" type="text" maxlength="26" value="Café Aroma"
+                                           placeholder="Ej: Café Aroma, Studio Fit..."
+                                           class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-cyan-500/35 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-neonCyan text-sm font-semibold">
+                                </div>
+                                <div class="sm:col-span-4">
+                                    <label for="previewCategory" class="block text-[11px] font-semibold uppercase tracking-wider text-cyan-300 mb-1">Rubro (diseño real)</label>
+                                    <select id="previewCategory"
+                                            class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-cyan-500/35 text-cyan-100 focus:outline-none focus:ring-2 focus:ring-neonCyan text-sm font-medium">
+                                        <option value="cafeteria">☕ Cafetería / Restaurante</option>
+                                        <option value="belleza">✂️ Barbería / Salón / Spa</option>
+                                        <option value="servicios">🛠️ Servicios Técnicos / Hogar</option>
+                                        <option value="tienda">🛍️ Tienda / Moda / Accesorios</option>
+                                        <option value="salud">🦷 Clínica Dental / Salud</option>
+                                        <option value="fitness">🏋️ Gimnasio / Entrenamiento</option>
+                                        <option value="veterinaria">🐾 Veterinaria / Pet Shop</option>
+                                        <option value="inmobiliaria">🏠 Inmobiliaria / Alquileres</option>
+                                    </select>
+                                </div>
+                                <div class="sm:col-span-4">
+                                    <label for="previewTaglineInput" class="block text-[11px] font-semibold uppercase tracking-wider text-cyan-300 mb-1">Tu frase / eslogan (opcional)</label>
+                                    <input id="previewTaglineInput" type="text" maxlength="46" value=""
+                                           placeholder="Personaliza tu frase..."
+                                           class="w-full px-3.5 py-3 rounded-xl bg-slate-950/90 border border-cyan-500/35 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-neonCyan text-sm">
+                                </div>
+                            </div>
+
+                            <!-- Selector de Paleta de Color + Modo de Vista -->
+                            <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+                                <span class="text-xs font-semibold text-slate-400">Paleta visual:</span>
+                                <div class="flex items-center gap-2" id="themeSwatches" role="group" aria-label="Paleta de color de la vista previa">
+                                    <button type="button" data-theme="cyan" class="js-theme-btn w-7 h-7 rounded-full bg-cyan-500 ring-2 ring-white ring-offset-2 ring-offset-slate-900 transition-transform hover:scale-110" title="Cyan Tech" aria-label="Tema Cyan Tech"></button>
+                                    <button type="button" data-theme="amber" class="js-theme-btn w-7 h-7 rounded-full bg-amber-500 opacity-75 hover:opacity-100 transition-transform hover:scale-110" title="Ámbar Gourmet" aria-label="Tema Ámbar Gourmet"></button>
+                                    <button type="button" data-theme="emerald" class="js-theme-btn w-7 h-7 rounded-full bg-emerald-500 opacity-75 hover:opacity-100 transition-transform hover:scale-110" title="Esmeralda Natural" aria-label="Tema Esmeralda Natural"></button>
+                                    <button type="button" data-theme="rose" class="js-theme-btn w-7 h-7 rounded-full bg-rose-500 opacity-75 hover:opacity-100 transition-transform hover:scale-110" title="Rosa Boutique" aria-label="Tema Rosa Boutique"></button>
+                                    <button type="button" data-theme="indigo" class="js-theme-btn w-7 h-7 rounded-full bg-indigo-500 opacity-75 hover:opacity-100 transition-transform hover:scale-110" title="Índigo Corporativo" aria-label="Tema Índigo Corporativo"></button>
+                                </div>
+                                <span class="hidden sm:inline text-slate-600">|</span>
+                                <button type="button" id="toggleDarkPreviewBtn"
+                                        class="px-3 py-1.5 rounded-full bg-slate-900 border border-cyan-500/30 text-xs font-semibold text-cyan-200 hover:border-neonCyan transition-colors">
+                                    🌙 Cambiar fondo: Claro / Oscuro
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Escenario 3D de los 3 dispositivos con contenido HTML real inyectado -->
+                        <div class="spatial-stage grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end pt-2">
+
+                            <!-- 1. LAPTOP MOCKUP (Diseño Web Completo Real) -->
+                            <div class="lg:col-span-5 flex flex-col items-center js-stagger-device">
+                                <div class="device-3d device-laptop-tilt w-full max-w-md">
+                                    <div class="w-full rounded-t-2xl border-4 border-slate-700/90 bg-slate-900 p-1.5 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)]">
+                                        <div class="flex items-center justify-between px-2 pb-1">
+                                            <div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span></div>
+                                            <div class="text-[8px] font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded js-preview-url">webexpress.app/cafe-aroma</div>
+                                            <div class="w-4"></div>
+                                        </div>
+                                        <div id="laptopScreen" class="rounded-lg overflow-hidden bg-white text-slate-900 transition-colors duration-300">
+                                            <!-- Contenido real dinámico inyectado por JS -->
+                                        </div>
+                                    </div>
+                                    <div class="w-full h-3.5 bg-gradient-to-b from-slate-500 to-slate-700 rounded-b-xl border-t border-slate-400/40"></div>
+                                </div>
+                                <span class="mt-3 text-xs font-semibold text-slate-400">💻 Ordenador / Laptop</span>
+                            </div>
+
+                            <!-- 2. TABLET MOCKUP -->
+                            <div class="lg:col-span-4 flex flex-col items-center js-stagger-device">
+                                <div class="device-3d device-tablet-tilt w-full max-w-[270px]">
+                                    <div class="rounded-[1.5rem] border-[6px] border-slate-700/90 bg-slate-900 p-1.5 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.85)]">
+                                        <div id="tabletScreen" class="rounded-2xl overflow-hidden bg-white text-slate-900 transition-colors duration-300">
+                                            <!-- Contenido real dinámico inyectado por JS -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="mt-3 text-xs font-semibold text-slate-400">📱 Tablet</span>
+                            </div>
+
+                            <!-- 3. SMARTPHONE MOCKUP -->
+                            <div class="lg:col-span-3 flex flex-col items-center js-stagger-device">
+                                <div class="device-3d device-phone-tilt w-52">
+                                    <div class="rounded-[2rem] border-[6px] border-slate-700/90 bg-slate-950 p-1.5 shadow-[0_30px_60px_-15px_rgba(0,229,255,0.22)] relative">
+                                        <div class="w-16 h-3 bg-slate-950 rounded-full mx-auto mb-1 relative z-10"></div>
+                                        <div id="phoneScreen" class="rounded-[1.4rem] overflow-hidden bg-white text-slate-900 transition-colors duration-300">
+                                            <!-- Contenido real dinámico inyectado por JS -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="mt-3 text-xs font-semibold text-neonCyan">📲 Celular (100% Adaptada)</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN BENEFICIOS: ¿QUÉ INCLUYE TU WEB EXPRESS?
+             ========================================================= -->
+        <section id="beneficios" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-cyan-500/10 scroll-mt-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-neonCyan">Todo listo para vender</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-display font-extrabold text-white">
+                        ¿Qué obtienes por solo <span class="font-mono text-neonCyan">S/ 50</span>?
+                    </h2>
+                    <p class="mt-3 text-slate-400 text-sm sm:text-base">
+                        Diseñada específicamente para que tus clientes entiendan qué ofreces en segundos y te escriban directo a tu WhatsApp.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <article class="glass-card rounded-2xl p-6 js-stagger-benefit">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-2xl mb-4">
+                            📱
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-white">Adaptada a Celular</h3>
+                        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                            1 página profesional 100% responsiva que se ve impecable desde cualquier smartphone, tablet o computadora.
+                        </p>
+                    </article>
+
+                    <article class="glass-card rounded-2xl p-6 js-stagger-benefit">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-2xl mb-4">
+                            🔗
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-white">Todo en un Enlace</h3>
+                        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                            Tus servicios, catálogo de fotos, horarios, ubicación y redes sociales reunidos en un link profesional para tu bio.
+                        </p>
+                    </article>
+
+                    <article class="glass-card rounded-2xl p-6 js-stagger-benefit hover:border-green-400/45">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/15 border border-green-400/30 flex items-center justify-center text-2xl mb-4">
+                            💬
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-white">Botón de WhatsApp</h3>
+                        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                            Integración directa con tu WhatsApp para que tus clientes coticen, reserven o compren con un solo toque.
+                        </p>
+                    </article>
+
+                    <article class="glass-card rounded-2xl p-6 js-stagger-benefit border-amber-500/25 hover:border-amber-400/55">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-2xl mb-4">
+                            ⚡
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-white">Entrega HOY Mismo</h3>
+                        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                            Sin demoras de semanas. Me envías tu material completo y hoy mismo recibes tu web publicada y funcionando.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Aviso transparente de alcance (Sin dominio propio ni hosting) -->
+                <div class="mt-8 max-w-3xl mx-auto rounded-2xl bg-slate-900/75 border border-slate-700/70 px-5 py-4 flex items-start gap-3 text-xs sm:text-sm text-slate-300">
+                    <span class="text-amberBadge text-lg leading-none shrink-0">ℹ️</span>
+                    <p>
+                        <strong class="text-white">Transparencia total:</strong> El servicio Web Express de <strong class="text-neonCyan">S/ 50 (US$ 15)</strong> <strong class="text-white">no incluye dominio propio</strong> (<code class="text-cyan-300">.com</code> / <code class="text-cyan-300">.pe</code>) <strong class="text-white">ni hosting privado de pago</strong>. Tu web se entrega publicada en un enlace gratuito listo para compartir desde el primer día.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN UPGRADE: VERSIÓN APP PARA ANDROID (S/ 95 / US$ 28)
+             ========================================================= -->
+        <section id="app-android" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-950/60 via-emerald-950/15 to-slate-950/60 border-y border-emerald-500/20 scroll-mt-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Columna izquierda: Oferta Pack Web + App Android -->
+                    <div class="lg:col-span-5 glass-panel rounded-3xl p-7 sm:p-9 border-emerald-400/35 shadow-android-glow js-reveal-up">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                            🤖 Upgrade Recomendado
+                        </span>
+                        <h2 class="mt-3 text-2xl sm:text-3xl font-display font-extrabold text-white">
+                            Convierte tu web en <span class="text-emerald-400">App para Android</span>
+                        </h2>
+                        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                            ¿Quieres dar un salto de nivel frente a tu competencia? Por solo <strong class="text-white">S/ 95</strong> (en lugar de S/ 50), además de tu Web Express te entrego la <strong class="text-emerald-300">versión App instalable para Android</strong> con el logo y nombre de tu negocio.
+                        </p>
+
+                        <div class="mt-6 flex items-baseline gap-3 bg-slate-950/80 border border-emerald-500/30 rounded-2xl px-5 py-4">
+                            <span class="font-mono text-4xl sm:text-5xl font-extrabold text-emerald-400">S/ 95</span>
+                            <span class="font-mono text-base font-bold text-slate-300">/ US$ 28</span>
+                            <span class="ml-auto text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Web + App</span>
+                        </div>
+
+                        <p class="mt-3 text-xs text-slate-400">
+                            *Incluye tu Web Express publicada + archivo instalador Android listo para compartir por WhatsApp (no incluye dominio propio ni hosting privado).
+                        </p>
+
+                        <!-- Botón CTA WhatsApp App Android (Mensaje #3 único) -->
+                        <a href="https://wa.me/51990085118?text=Hola%20Benner%2C%20me%20interesa%20el%20Pack%20Web%20Express%20%2B%20App%20Android%20por%20S%2F%2095%20(US%24%2028).%20Quiero%20saber%20c%C3%B3mo%20empezar%20para%20mi%20negocio."
+                           target="_blank" rel="noopener noreferrer"
+                           class="mt-6 w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-display font-extrabold text-sm sm:text-base shadow-android-glow transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+                            <span>📲 Quiero mi Web + App Android (S/ 95)</span>
+                        </a>
+                    </div>
+
+                    <!-- Columna derecha: Ventajas y beneficios -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Ventajas y beneficios reales</span>
+                            <h3 class="mt-1 text-xl sm:text-2xl font-display font-extrabold text-white">
+                                ¿Por qué agregar la versión App Android de tu web?
+                            </h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <article class="glass-card rounded-2xl p-5 border-emerald-500/20 hover:border-emerald-400/50 js-stagger-benefit">
+                                <div class="text-2xl mb-2">📲</div>
+                                <h4 class="font-display font-bold text-white text-base">Tu marca en su pantalla</h4>
+                                <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    El ícono y nombre de tu negocio quedan instalados directo en el celular de tu cliente, sin perderse entre decenas de pestañas abiertas.
+                                </p>
+                            </article>
+
+                            <article class="glass-card rounded-2xl p-5 border-emerald-500/20 hover:border-emerald-400/50 js-stagger-benefit">
+                                <div class="text-2xl mb-2">⚡</div>
+                                <h4 class="font-display font-bold text-white text-base">Acceso en un solo toque</h4>
+                                <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    Tus clientes frecuentes abren tu carta, catálogo y botón de WhatsApp al instante sin tener que buscar enlaces ni escribir URLs.
+                                </p>
+                            </article>
+
+                            <article class="glass-card rounded-2xl p-5 border-emerald-500/20 hover:border-emerald-400/50 js-stagger-benefit">
+                                <div class="text-2xl mb-2">🏆</div>
+                                <h4 class="font-display font-bold text-white text-base">Mayor confianza y estatus</h4>
+                                <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    Diferénciate de inmediato: tener tu propia App Android transmite seriedad, modernidad y profesionalismo frente a otros emprendimientos.
+                                </p>
+                            </article>
+
+                            <article class="glass-card rounded-2xl p-5 border-emerald-500/20 hover:border-emerald-400/50 js-stagger-benefit">
+                                <div class="text-2xl mb-2">🔄</div>
+                                <h4 class="font-display font-bold text-white text-base">Fácil de compartir y usar</h4>
+                                <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    Envía el archivo de tu App directamente por WhatsApp a tus mejores clientes para que la instalen en segundos y te compren más seguido.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN CÓMO FUNCIONA (3 PASOS)
+             ========================================================= -->
+        <section id="como-funciona" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amberBadge">Proceso simple y sin enredos</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-display font-extrabold text-white">
+                        Tu web publicada en 3 pasos
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+                    <article class="glass-card rounded-2xl p-6 js-stagger-step">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-neonCyan text-techDark font-mono font-extrabold text-lg mb-4 shadow-cyan-glow">1</span>
+                        <h3 class="text-lg font-display font-bold text-white">Escríbeme por WhatsApp</h3>
+                        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                            Envíame un mensaje al <strong class="text-white font-mono">990 085 118</strong> contándome qué negocio tienes y reservamos uno de los cupos del día.
+                        </p>
+                    </article>
+
+                    <article class="glass-card rounded-2xl p-6 js-stagger-step">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-neonCyan text-techDark font-mono font-extrabold text-lg mb-4 shadow-cyan-glow">2</span>
+                        <h3 class="text-lg font-display font-bold text-white">Pásame tu material y Yapea</h3>
+                        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                            Me pasas tus fotos, servicios, ubicación y redes. Realizas tu pago único de <strong class="text-white">S/ 50</strong> (o <strong class="text-emerald-300">S/ 95</strong> con App Android) por Yape.
+                        </p>
+                    </article>
+
+                    <article class="glass-card rounded-2xl p-6 js-stagger-step">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amberBadge text-slate-950 font-mono font-extrabold text-lg mb-4 shadow-amber-glow">3</span>
+                        <h3 class="text-lg font-display font-bold text-white">¡Recibe tu web HOY!</h3>
+                        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+                            Diseño, optimizo y publico tu página el mismo día. Te envío tu enlace listo para compartir en Facebook, Instagram, TikTok y WhatsApp.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN RESERVA RÁPIDA + PAGO POR YAPE
+             ========================================================= -->
+        <section id="reservar" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-950/45 border-t border-cyan-500/10 scroll-mt-20">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                    <!-- Formulario constructor de mensaje completo para WhatsApp -->
+                    <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between js-reveal-up">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amberBadge text-xs font-bold uppercase tracking-wider mb-3 border border-amber-400/25">
+                                ⚡ Reserva tu cupo de hoy
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white">
+                                Cuéntame qué negocio tienes
+                            </h2>
+                            <p class="mt-2 text-sm text-slate-400">
+                                Completa estos datos y se enviará toda tu información ordenada directamente a mi chat de WhatsApp.
+                            </p>
+
+                            <form id="waOrderForm" class="mt-6 space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-cyan-200 mb-1.5">
+                                            Tu nombre
+                                        </label>
+                                        <input id="clientName" type="text" required placeholder="Ej: Carlos Mendoza"
+                                               class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-neonCyan focus:ring-2 focus:ring-neonCyan/40 text-white placeholder-slate-500 text-sm focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="businessType" class="block text-xs font-semibold uppercase tracking-wider text-cyan-200 mb-1.5">
+                                            Nombre y rubro del negocio
+                                        </label>
+                                        <input id="businessType" type="text" required placeholder="Ej: Pastelería Dulce Hogar"
+                                               class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-neonCyan focus:ring-2 focus:ring-neonCyan/40 text-white placeholder-slate-500 text-sm focus:outline-none">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="planChoice" class="block text-xs font-semibold uppercase tracking-wider text-cyan-200 mb-1.5">
+                                        Plan que deseas reservar
+                                    </label>
+                                    <select id="planChoice"
+                                            class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-neonCyan text-white text-sm focus:outline-none">
+                                        <option value="Web Express (S/ 50 o US$ 15)">🚀 Web Express — S/ 50 o US$ 15 (Solo Web)</option>
+                                        <option value="Pack Web Express + App Android (S/ 95 o US$ 28)">🤖 Pack Web Express + App Android — S/ 95 o US$ 28</option>
+                                    </select>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="paymentCurrency" class="block text-xs font-semibold uppercase tracking-wider text-cyan-200 mb-1.5">
+                                            Modalidad de pago
+                                        </label>
+                                        <select id="paymentCurrency"
+                                                class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-neonCyan text-white text-sm focus:outline-none">
+                                            <option value="Yape en Soles (Perú)">🇵🇪 Yape en Soles (Perú)</option>
+                                            <option value="Pago Internacional en Dólares (US$)">🌎 Pago Internacional (US$)</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label for="materialReady" class="block text-xs font-semibold uppercase tracking-wider text-cyan-200 mb-1.5">
+                                            ¿Tienes tus fotos y datos?
+                                        </label>
+                                        <select id="materialReady"
+                                                class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-neonCyan text-white text-sm focus:outline-none">
+                                            <option value="Sí, ya los tengo listos">Sí, listos para entrega HOY</option>
+                                            <option value="Los estoy reuniendo hoy">Los reúno hoy mismo</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="extraNotes" class="block text-xs font-semibold uppercase tracking-wider text-cyan-200 mb-1.5">
+                                        Detalles de tu negocio / redes (opcional)
+                                    </label>
+                                    <textarea id="extraNotes" rows="2" placeholder="Ej: Quiero mostrar mi carta, horarios y enlace de Instagram..."
+                                              class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-neonCyan focus:ring-2 focus:ring-neonCyan/40 text-white placeholder-slate-500 text-sm focus:outline-none"></textarea>
+                                </div>
+
+                                <button type="submit"
+                                        class="w-full mt-2 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-waGreen hover:bg-green-400 text-slate-950 font-display font-extrabold text-base shadow-wa-glow transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98]">
+                                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.02c0 1.766.462 3.49 1.34 5.01L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.526 0 10.022-4.496 10.022-10.021C22.057 6.495 17.56 2 12.031 2zm5.847 14.287c-.246.693-1.434 1.326-1.99 1.41-.513.077-1.178.109-1.903-.122-.442-.141-1.01-.328-1.737-.642-3.058-1.321-5.055-4.407-5.208-4.611-.153-.205-1.242-1.653-1.242-3.153 0-1.501.786-2.238 1.065-2.543.279-.306.609-.382.812-.382.203 0 .406.002.584.011.188.009.439-.071.688.526.254.611.864 2.111.94 2.264.076.153.127.331.025.535-.102.204-.153.331-.305.509-.152.178-.321.397-.458.533-.152.153-.311.319-.133.625.178.305.792 1.307 1.701 2.118 1.169 1.043 2.154 1.366 2.459 1.519.305.153.483.127.661-.077.178-.204.762-.891.965-1.196.203-.306.407-.255.686-.153.279.102 1.778.839 2.083.992.305.153.508.229.584.356.077.127.077.738-.169 1.431z"/>
+                                    </svg>
+                                    <span>Enviar por WhatsApp y reservar cupo</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta de Precio y Pago por Yape -->
+                    <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between js-reveal-up">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Inversión Única</span>
+                                <span class="px-3 py-1 rounded-full bg-amberBadge text-slate-950 font-display font-extrabold text-xs">ENTREGA HOY</span>
+                            </div>
+
+                            <div class="mt-4 space-y-2">
+                                <div class="flex items-baseline gap-2.5">
+                                    <span class="font-mono text-4xl sm:text-5xl font-extrabold text-neonCyan">S/ 50</span>
+                                    <span class="font-mono text-base font-bold text-slate-300">/ US$ 15</span>
+                                    <span class="text-xs text-slate-400 font-semibold">(Web Express)</span>
+                                </div>
+                                <div class="flex items-baseline gap-2.5 pt-1 border-t border-slate-800/80">
+                                    <span class="font-mono text-2xl font-extrabold text-emerald-400">S/ 95</span>
+                                    <span class="font-mono text-sm font-bold text-slate-300">/ US$ 28</span>
+                                    <span class="text-xs text-emerald-300 font-semibold">(Web + App Android)</span>
+                                </div>
+                            </div>
+
+                            <!-- Bloque Yape -->
+                            <div class="mt-5 rounded-2xl bg-yapePurple/25 border border-purple-400/40 p-4 backdrop-blur-md">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-9 h-9 rounded-xl bg-yapePurple text-white font-display font-black text-sm flex items-center justify-center shadow">
+                                            Y!
+                                        </span>
+                                        <div>
+                                            <p class="text-xs text-purple-200 font-semibold">Pago rápido por Yape</p>
+                                            <p class="font-mono text-lg font-extrabold text-white tracking-wide">990 085 118</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" id="copyYapeBtn"
+                                            class="px-3.5 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all duration-300 active:scale-95">
+                                        Copiar
+                                    </button>
+                                </div>
+                                <p class="mt-2.5 text-[11px] text-purple-200/85">
+                                    Titular: <strong class="text-white">Benner Castillo</strong> • Mismo número para WhatsApp y Yape.
+                                </p>
+                            </div>
+
+                            <ul class="mt-5 space-y-2 text-sm text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-neonCyan font-bold">✓</span>
+                                    <span>Web publicada y lista para compartir hoy mismo</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-neonCyan font-bold">✓</span>
+                                    <span>Optimizada 100% para celulares</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amberBadge font-bold">•</span>
+                                    <span class="text-slate-400 text-xs">No incluye dominio propio (.com/.pe) ni hosting privado.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 pt-5 border-t border-slate-800/80 text-center">
+                            <p class="text-xs text-slate-400">
+                                ¿Ya Yapeaste o prefieres escribir directo?
+                            </p>
+                            <!-- Botón CTA WhatsApp en Tarjeta Yape (Mensaje #4 único) -->
+                            <a href="https://wa.me/51990085118?text=Hola%20Benner%2C%20acabo%20de%20ver%20tu%20n%C3%BAmero%20de%20Yape%20(990%20085%20118)%20y%20quiero%20coordinar%20el%20pago%20de%20mi%20Web%20Express."
+                               target="_blank" rel="noopener noreferrer"
+                               class="mt-1 inline-block font-mono text-base font-extrabold text-waGreen hover:text-green-300 transition-colors duration-300">
+                                Coordinar por +51 990 085 118 →
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN AUTORIDAD Y CONFIANZA: SOBRE BENNER CASTILLO
+             ========================================================= -->
+        <section id="sobre-benner" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-950/65 border-y border-cyan-500/15 scroll-mt-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-panel rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 js-reveal-up">
+                    <!-- Foto oficial de Benner Castillo -->
+                    <div class="shrink-0 flex flex-col items-center">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-neonCyan via-blue-500 to-indigo-700 p-1 shadow-cyan-glow float-slow overflow-hidden">
+                            <img src="https://media.licdn.com/dms/image/v2/D4D03AQH6JJvRENp_bg/profile-displayphoto-crop_800_800/B4DaJMluXdGQAI-/0/1796581291205?e=1799280000&v=beta&t=5eVZGKU6VDtGC6ilAgrmMmuCloB1EE0qrMv_J1j7hVw"
+                                 alt="Benner Castillo - HUMAN AI SYNERGY"
+                                 class="w-full h-full object-cover rounded-[1.3rem] bg-techDark"
+                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full rounded-[1.3rem] bg-techDark flex-col items-center justify-center">
+                                <span class="text-3xl font-display font-extrabold text-white">BC</span>
+                                <span class="text-[9px] font-bold tracking-widest text-neonCyan uppercase mt-0.5">Synergy</span>
+                            </div>
+                        </div>
+                        <span class="mt-3 text-[11px] font-bold tracking-widest uppercase text-cyan-300/80">
+                            HUMAN AI SYNERGY
+                        </span>
+                    </div>
+
+                    <div class="text-center md:text-left flex-1">
+                        <span class="text-xs font-bold uppercase tracking-widest text-neonCyan">¿Quién diseña tu página?</span>
+                        <h2 class="mt-1 text-2xl sm:text-3xl font-display font-extrabold text-white">Benner Castillo</h2>
+                        <p class="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Digital Learning Specialist y creador de <strong class="text-white">HUMAN AI SYNERGY</strong>. Combino criterio humano y herramientas de inteligencia artificial para lanzar soluciones digitales claras, estéticas y accesibles para emprendedores en tiempo récord.
+                        </p>
+
+                        <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                            <a href="https://www.linkedin.com/in/digital-learningspecialist"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-[#0A66C2] hover:bg-blue-600 text-white font-bold text-sm transition-all duration-300 hover:-translate-y-0.5 shadow">
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                                <span>Conóceme en LinkedIn</span>
+                            </a>
+
+                            <a href="https://bennercastillo-propuesta-de-valor.netlify.app/"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/35 text-cyan-200 font-bold text-sm transition-all duration-300 hover:-translate-y-0.5">
+                                <span>🌐 Web - Optimizado solo para ordenadores</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECCIÓN PREGUNTAS FRECUENTES
+             ========================================================= -->
+        <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-neonCyan">Resolvemos tus dudas</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-display font-extrabold text-white">Preguntas Frecuentes</h2>
+                </div>
+
+                <div class="space-y-3" id="faqAccordion">
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <button type="button" class="js-faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-neonCyan transition-colors duration-300" aria-expanded="true">
+                            <span>¿Qué necesito enviarte para empezar mi Web Express?</span>
+                            <span class="js-faq-icon text-neonCyan text-xl font-black transition-transform duration-300 rotate-45">+</span>
+                        </button>
+                        <div class="js-faq-content px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                            Solo envíame por WhatsApp el nombre de tu negocio, una breve descripción, tu lista de servicios o productos, tus fotos (o logo si tienes), tu ubicación/horarios y tus enlaces a redes sociales.
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <button type="button" class="js-faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-neonCyan transition-colors duration-300" aria-expanded="false">
+                            <span>¿Incluye dominio propio (.com / .pe) o hosting de pago?</span>
+                            <span class="js-faq-icon text-neonCyan text-xl font-black transition-transform duration-300">+</span>
+                        </button>
+                        <div class="js-faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                            No. El servicio Web Express de S/ 50 (ni el pack con App Android de S/ 95) incluye dominio propio ni hosting privado de pago. Publico tu web en un enlace gratuito rápido y seguro, listo para compartir en todas tus redes desde el primer día.
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <button type="button" class="js-faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-neonCyan transition-colors duration-300" aria-expanded="false">
+                            <span>¿Qué incluye la versión App para Android de S/ 95 (US$ 28)?</span>
+                            <span class="js-faq-icon text-neonCyan text-xl font-black transition-transform duration-300">+</span>
+                        </button>
+                        <div class="js-faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                            Incluye tu Web Express completa más una aplicación Android instalable con el ícono y nombre de tu negocio. Así tus clientes pueden tener tu catálogo, servicios y WhatsApp directamente en la pantalla de su celular a un solo toque.
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <button type="button" class="js-faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-neonCyan transition-colors duration-300" aria-expanded="false">
+                            <span>¿Realmente entregas la página el mismo día?</span>
+                            <span class="js-faq-icon text-neonCyan text-xl font-black transition-transform duration-300">+</span>
+                        </button>
+                        <div class="js-faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                            ¡Sí! Por eso solo tomo pocos cupos diarios. Una vez que me envías tu material completo y confirmas tu cupo, diseño y publico tu página web ese mismo día para que empieces a compartirla de inmediato.
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <button type="button" class="js-faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-neonCyan transition-colors duration-300" aria-expanded="false">
+                            <span>¿Cómo realizo el pago de S/ 50, S/ 95 o en dólares?</span>
+                            <span class="js-faq-icon text-neonCyan text-xl font-black transition-transform duration-300">+</span>
+                        </button>
+                        <div class="js-faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                            En Perú puedes pagar de forma rápida por <strong>Yape al 990 085 118</strong>. Si estás fuera de Perú, coordinamos por WhatsApp el pago equivalente (<strong>US$ 15</strong> para Web Express o <strong>US$ 28</strong> con App Android).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             BANNER FINAL DE CIERRE
+             ========================================================= -->
+        <section class="py-14 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto glass-panel rounded-3xl p-8 sm:p-12 text-center shadow-cyan-glow js-reveal-up relative overflow-hidden">
+                <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neonCyan/70 to-transparent" aria-hidden="true"></div>
+                <span class="inline-block px-4 py-1 rounded-full bg-amberBadge text-slate-950 font-display font-extrabold text-xs uppercase tracking-wider">
+                    ⚡ Últimos cupos de hoy
+                </span>
+                <h2 class="mt-4 text-2xl sm:text-4xl font-display font-extrabold text-white">
+                    Lleva tu negocio a internet hoy mismo desde <span class="font-mono text-neonCyan">S/ 50</span>
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-cyan-100/85 max-w-2xl mx-auto">
+                    Deja de enviar textos largos y fotos sueltas. Elige lanzar tu web en un enlace profesional o dar el salto completo con la <strong class="text-emerald-300">versión App para Android</strong> instalada en el celular de tus clientes.
+                </p>
+
+                <!-- Comparativa rápida Web vs Pack App Android -->
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
+                    <div class="rounded-2xl bg-slate-950/75 border border-cyan-500/30 p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-neonCyan">🚀 Solo Web Express</span>
+                            <span class="font-mono text-lg font-extrabold text-white">S/ 50 <span class="text-xs text-slate-400 font-normal">/ US$ 15</span></span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-slate-400">
+                            1 página adaptada a celular, botón de WhatsApp y entrega hoy mismo.
+                        </p>
+                    </div>
+                    <div class="rounded-2xl bg-emerald-950/35 border border-emerald-400/40 p-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">📲 Web + App Android</span>
+                            <span class="font-mono text-lg font-extrabold text-emerald-400">S/ 95 <span class="text-xs text-slate-300 font-normal">/ US$ 28</span></span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-slate-300">
+                            Incluye tu Web Express + tu propia App Android instalable con el logo de tu negocio.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <!-- Botón CTA WhatsApp en Banner Final Web Express (Mensaje #5 único) -->
+                    <a href="https://wa.me/51990085118?text=Hola%20Benner%2C%20quiero%20aprovechar%20uno%20de%20los%20%C3%BAltimos%20cupos%20de%20hoy%20para%20tener%20mi%20Web%20Express%20de%20S%2F%2050.%20Te%20env%C3%ADo%20los%20datos%20de%20mi%20negocio%3A"
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-waGreen hover:bg-green-400 text-slate-950 font-display font-extrabold text-sm sm:text-base shadow-wa-glow transition-all duration-300 hover:-translate-y-1 active:scale-95">
+                        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.02c0 1.766.462 3.49 1.34 5.01L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.526 0 10.022-4.496 10.022-10.021C22.057 6.495 17.56 2 12.031 2zm5.847 14.287c-.246.693-1.434 1.326-1.99 1.41-.513.077-1.178.109-1.903-.122-.442-.141-1.01-.328-1.737-.642-3.058-1.321-5.055-4.407-5.208-4.611-.153-.205-1.242-1.653-1.242-3.153 0-1.501.786-2.238 1.065-2.543.279-.306.609-.382.812-.382.203 0 .406.002.584.011.188.009.439-.071.688.526.254.611.864 2.111.94 2.264.076.153.127.331.025.535-.102.204-.153.331-.305.509-.152.178-.321.397-.458.533-.152.153-.311.319-.133.625.178.305.792 1.307 1.701 2.118 1.169 1.043 2.154 1.366 2.459 1.519.305.153.483.127.661-.077.178-.204.762-.891.965-1.196.203-.306.407-.255.686-.153.279.102 1.778.839 2.083.992.305.153.508.229.584.356.077.127.077.738-.169 1.431z"/>
+                        </svg>
+                        <span>Reservar Web Express (S/ 50)</span>
+                    </a>
+
+                    <!-- Botón CTA WhatsApp en Banner Final Pack App Android (Mensaje #7 único) -->
+                    <a href="https://wa.me/51990085118?text=Hola%20Benner%2C%20quiero%20reservar%20el%20Pack%20completo%20Web%20Express%20%2B%20App%20Android%20por%20S%2F%2095%20(US%24%2028)%20desde%20el%20cierre%20de%20tu%20p%C3%A1gina."
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-display font-extrabold text-sm sm:text-base shadow-android-glow transition-all duration-300 hover:-translate-y-1 active:scale-95">
+                        <span>📲 Reservar Web + App Android (S/ 95)</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER OFICIAL (FIRMA OBLIGATORIA)
+         ========================================================= -->
+    <footer class="border-t border-cyan-500/20 bg-slate-950/90 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 120" class="w-10 h-10 shrink-0" role="img" aria-label="Isotipo WebXpress">
+                    <rect x="20" y="12" width="96" height="96" rx="26" fill="#05152b" stroke="url(#wxh-frame)" stroke-width="3.5"/>
+                    <path d="M34 42 L44.5 78 L56.5 52 L66 74" fill="none" stroke="url(#wxh-cyan)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M84 31 L65 62 H77 L70 89 L99 54 H84.5 L94 31 Z" fill="url(#wxh-amber)"/>
+                </svg>
+                <div>
+                    <p class="text-sm font-display font-bold tracking-wider text-cyan-300 uppercase">
+                        HUMAN AI SYNERGY BY BENNER CASTILLO - 2026®
+                    </p>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Web Express para Emprendedores • WhatsApp &amp; Yape: 990 085 118 • No incluye dominio propio ni hosting
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+                <a href="https://www.linkedin.com/in/digital-learningspecialist" target="_blank" rel="noopener noreferrer" class="hover:text-neonCyan transition-colors duration-300">
+                    LinkedIn
+                </a>
+                <span class="text-slate-700">•</span>
+                <a href="https://bennercastillo-propuesta-de-valor.netlify.app/" target="_blank" rel="noopener noreferrer" class="hover:text-neonCyan transition-colors duration-300">
+                    Web - Optimizado solo para ordenadores
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         BOTÓN FLOTANTE DE WHATSAPP (Mensaje #6 único)
+         ========================================================= -->
+    <a href="https://wa.me/51990085118?text=Hola%20Benner%2C%20tengo%20una%20consulta%20r%C3%A1pida%20sobre%20el%20servicio%20de%20Web%20Express%20(S%2F%2050)%20y%20la%20opci%C3%B3n%20de%20App%20Android%20(S%2F%2095)."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chatear por WhatsApp con Benner Castillo"
+       class="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3.5 rounded-full bg-waGreen hover:bg-green-400 text-slate-950 font-display font-extrabold text-sm shadow-2xl shadow-green-500/40 transition-all duration-300 hover:scale-105 active:scale-95">
+        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.02c0 1.766.462 3.49 1.34 5.01L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.526 0 10.022-4.496 10.022-10.021C22.057 6.495 17.56 2 12.031 2zm5.847 14.287c-.246.693-1.434 1.326-1.99 1.41-.513.077-1.178.109-1.903-.122-.442-.141-1.01-.328-1.737-.642-3.058-1.321-5.055-4.407-5.208-4.611-.153-.205-1.242-1.653-1.242-3.153 0-1.501.786-2.238 1.065-2.543.279-.306.609-.382.812-.382.203 0 .406.002.584.011.188.009.439-.071.688.526.254.611.864 2.111.94 2.264.076.153.127.331.025.535-.102.204-.153.331-.305.509-.152.178-.321.397-.458.533-.152.153-.311.319-.133.625.178.305.792 1.307 1.701 2.118 1.169 1.043 2.154 1.366 2.459 1.519.305.153.483.127.661-.077.178-.204.762-.891.965-1.196.203-.306.407-.255.686-.153.279.102 1.778.839 2.083.992.305.153.508.229.584.356.077.127.077.738-.169 1.431z"/>
+        </svg>
+        <span class="hidden sm:inline">Pedir mi Web</span>
+    </a>
+
+    <!-- =========================================================
+         NOTIFICACIÓN TOAST PERSONALIZADA
+         ========================================================= -->
+    <div id="toastNotification" role="status" aria-live="polite"
+         class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl glass-panel border-neonCyan/50 text-cyan-100 text-sm font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+        Número copiado correctamente
+    </div>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <!-- =========================================================
+         LÓGICA INTERACTIVA + RENDERIZADOR REAL DE MOCKUPS
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themePalettes = {
+                cyan: { header: 'bg-cyan-600', accentText: 'text-cyan-600', badgeBg: 'bg-cyan-50 text-cyan-700 border-cyan-200', btnBg: 'bg-cyan-600', heroGrad: 'from-cyan-900 via-slate-900 to-cyan-950' },
+                amber: { header: 'bg-amber-600', accentText: 'text-amber-600', badgeBg: 'bg-amber-50 text-amber-800 border-amber-200', btnBg: 'bg-amber-600', heroGrad: 'from-amber-900 via-stone-900 to-amber-950' },
+                emerald: { header: 'bg-emerald-600', accentText: 'text-emerald-600', badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200', btnBg: 'bg-emerald-600', heroGrad: 'from-emerald-900 via-slate-900 to-emerald-950' },
+                rose: { header: 'bg-rose-600', accentText: 'text-rose-600', badgeBg: 'bg-rose-50 text-rose-700 border-rose-200', btnBg: 'bg-rose-600', heroGrad: 'from-rose-900 via-slate-900 to-rose-950' },
+                indigo: { header: 'bg-indigo-600', accentText: 'text-indigo-600', badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200', btnBg: 'bg-indigo-600', heroGrad: 'from-indigo-900 via-slate-900 to-indigo-950' }
+            };
+
+            // Diseños reales diferenciados por rubro (con imágenes demo e íconos SVG)
+            const categoryDesigns = {
+                cafeteria: {
+                    icon: '☕',
+                    heroImg: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=640&q=80',
+                    tagline: 'Café de especialidad y postres artesanales',
+                    badge: 'Abierto hoy • 8am - 9pm',
+                    nav: 'Carta • Combos • Ubicación',
+                    heroLabel: 'Especialidad de la casa',
+                    items: [
+                        { name: 'Capuccino + Croissant', price: 'S/ 18', tag: 'Top', icon: '🥐', img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Box Brunch x2', price: 'S/ 45', tag: 'Delivery', icon: '🥪', img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Torta de Chocolate', price: 'S/ 14', tag: 'Hoy', icon: '🍰', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=240&q=75' }
+                    ],
+                    address: 'Av. Larco 450, Miraflores',
+                    cta: 'Pedir por WhatsApp'
+                },
+                belleza: {
+                    icon: '✂️',
+                    heroImg: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=640&q=80',
+                    tagline: 'Cortes modernos, color y cuidado personal',
+                    badge: 'Citas disponibles hoy',
+                    nav: 'Servicios • Galería • Citas',
+                    heroLabel: 'Agenda tu cambio de look',
+                    items: [
+                        { name: 'Corte + Perfilado Barba', price: 'S/ 35', tag: '45 min', icon: '💈', img: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Laceado / Hidratación', price: 'S/ 90', tag: 'Promo', icon: '✨', img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Manicure Gel', price: 'S/ 40', tag: 'Nuevo', icon: '💅', img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=240&q=75' }
+                    ],
+                    address: 'Jr. Bolívar 218 • L-S 9am-8pm',
+                    cta: 'Reservar cita por WhatsApp'
+                },
+                servicios: {
+                    icon: '🛠️',
+                    heroImg: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=640&q=80',
+                    tagline: 'Técnicos certificados • Garantía escrita',
+                    badge: 'Atención a domicilio hoy',
+                    nav: 'Servicios • Garantía • Cotizar',
+                    heroLabel: 'Emergencias y mantenimiento',
+                    items: [
+                        { name: 'Revisión y Diagnóstico', price: 'S/ 40', tag: 'Hoy', icon: '🔍', img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Mantenimiento Preventivo', price: 'S/ 80', tag: 'Garantía', icon: '⚙️', img: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Instalación Express', price: 'Cotizar', tag: '24/7', icon: '⚡', img: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=240&q=75' }
+                    ],
+                    address: 'Cobertura en toda la ciudad',
+                    cta: 'Cotizar por WhatsApp'
+                },
+                tienda: {
+                    icon: '🛍️',
+                    heroImg: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=640&q=80',
+                    tagline: 'Moda urbana y envíos a todo el país',
+                    badge: 'Stock actualizado hoy',
+                    nav: 'Catálogo • Ofertas • Envíos',
+                    heroLabel: 'Nueva Colección 2026',
+                    items: [
+                        { name: 'Pack Oversize 2x1', price: 'S/ 79', tag: '-20%', icon: '👕', img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Zapatillas Urban', price: 'S/ 149', tag: 'Stock', icon: '👟', img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Accesorios Premium', price: 'S/ 39', tag: 'Top', icon: '🕶️', img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=240&q=75' }
+                    ],
+                    address: 'Envíos Lima 24h • Provincias',
+                    cta: 'Comprar por WhatsApp'
+                },
+                salud: {
+                    icon: '🦷',
+                    heroImg: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=640&q=80',
+                    tagline: 'Odontología estética y atención familiar',
+                    badge: 'Evaluación previa cita',
+                    nav: 'Tratamientos • Sede • Citas',
+                    heroLabel: 'Cuida tu sonrisa hoy',
+                    items: [
+                        { name: 'Limpieza Ultrasónica', price: 'S/ 70', tag: 'Promo', icon: '🪥', img: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Blanqueamiento LED', price: 'S/ 180', tag: '1 sesión', icon: '✨', img: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Ortodoncia Invisible', price: 'Consultar', tag: 'Plan', icon: '😁', img: 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=240&q=75' }
+                    ],
+                    address: 'Av. Javier Prado 1240, Of. 302',
+                    cta: 'Agendar cita por WhatsApp'
+                },
+                fitness: {
+                    icon: '🏋️',
+                    heroImg: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=640&q=80',
+                    tagline: 'Entrenamiento funcional y asesoría personalizada',
+                    badge: '1ra clase de prueba gratis',
+                    nav: 'Planes • Horarios • Coach',
+                    heroLabel: 'Transforma tu rutina',
+                    items: [
+                        { name: 'Plan Mensual Full', price: 'S/ 110', tag: 'Popular', icon: '🔥', img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Entrenamiento Personal', price: 'S/ 220', tag: 'Coach', icon: '💪', img: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Clases Grupales', price: 'S/ 85', tag: '6am-9pm', icon: '⏱️', img: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=240&q=75' }
+                    ],
+                    address: 'Calle Los Pinos 310 • 6am-10pm',
+                    cta: 'Probar clase por WhatsApp'
+                },
+                veterinaria: {
+                    icon: '🐾',
+                    heroImg: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=640&q=80',
+                    tagline: 'Baños, vacunas y pet shop a domicilio',
+                    badge: 'Grooming abierto hoy',
+                    nav: 'Baños • Clínica • PetShop',
+                    heroLabel: 'Amor y cuidado para tu engreído',
+                    items: [
+                        { name: 'Baño + Corte Higiénico', price: 'S/ 45', tag: 'Recojo', icon: '🛁', img: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Consulta + Vacuna', price: 'S/ 60', tag: 'Hoy', icon: '🩺', img: 'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Alimento Super Premium', price: 'S/ 55', tag: 'Delivery', icon: '🦴', img: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=240&q=75' }
+                    ],
+                    address: 'Av. Benavides 890 • Urgencias',
+                    cta: 'Reservar por WhatsApp'
+                },
+                inmobiliaria: {
+                    icon: '🏠',
+                    heroImg: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=640&q=80',
+                    tagline: 'Alquiler y venta de departamentos verificados',
+                    badge: 'Visitas guiadas hoy',
+                    nav: 'Propiedades • Mapa • Asesor',
+                    heroLabel: 'Encuentra tu próximo hogar',
+                    items: [
+                        { name: 'Dpto. 2 Dorm. Estreno', price: 'S/ 1,800', tag: 'Alquiler', icon: '🏢', img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Mini Estudio Amoblado', price: 'S/ 1,250', tag: 'Listo', icon: '🛋️', img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=240&q=75' },
+                        { name: 'Casa Residencial 160m²', price: 'US$ 185k', tag: 'Venta', icon: '🏡', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=240&q=75' }
+                    ],
+                    address: 'Asesoría directa sin comisiones',
+                    cta: 'Agendar visita WhatsApp'
+                }
+            };
+
+            let currentTheme = 'cyan';
+            let isDarkPreview = false;
+
+            const nameInput = document.getElementById('previewBusinessName');
+            const categorySelect = document.getElementById('previewCategory');
+            const taglineInput = document.getElementById('previewTaglineInput');
+            const laptopScreen = document.getElementById('laptopScreen');
+            const tabletScreen = document.getElementById('tabletScreen');
+            const phoneScreen = document.getElementById('phoneScreen');
+            const toggleDarkBtn = document.getElementById('toggleDarkPreviewBtn');
+
+            function escapeHtml(str) {
+                return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            }
+
+            const svgIcons = {
+                pin: '<svg class="w-3 h-3 shrink-0 inline-block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+                star: '<svg class="w-2.5 h-2.5 text-amber-400 fill-current inline-block" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>',
+                wa: '<svg class="w-3 h-3 fill-current shrink-0 inline-block" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.02c0 1.766.462 3.49 1.34 5.01L2 22l5.106-1.339a9.978 9.978 0 0 0 4.925 1.298h.004c5.526 0 10.022-4.496 10.022-10.021C22.057 6.495 17.56 2 12.031 2zm5.847 14.287c-.246.693-1.434 1.326-1.99 1.41-.513.077-1.178.109-1.903-.122-.442-.141-1.01-.328-1.737-.642-3.058-1.321-5.055-4.407-5.208-4.611-.153-.205-1.242-1.653-1.242-3.153 0-1.501.786-2.238 1.065-2.543.279-.306.609-.382.812-.382.203 0 .406.002.584.011.188.009.439-.071.688.526.254.611.864 2.111.94 2.264.076.153.127.331.025.535-.102.204-.153.331-.305.509-.152.178-.321.397-.458.533-.152.153-.311.319-.133.625.178.305.792 1.307 1.701 2.118 1.169 1.043 2.154 1.366 2.459 1.519.305.153.483.127.661-.077.178-.204.762-.891.965-1.196.203-.306.407-.255.686-.153.279.102 1.778.839 2.083.992.305.153.508.229.584.356.077.127.077.738-.169 1.431z"/></svg>',
+                clock: '<svg class="w-2.5 h-2.5 shrink-0 inline-block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>'
+            };
+
+            function renderDevicePreviews() {
+                const rawName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'Mi Negocio';
+                const safeName = escapeHtml(rawName);
+                const catKey = (categorySelect && categoryDesigns[categorySelect.value]) ? categorySelect.value : 'cafeteria';
+                const design = categoryDesigns[catKey];
+                const customTag = (taglineInput && taglineInput.value.trim()) ? escapeHtml(taglineInput.value.trim()) : design.tagline;
+                const theme = themePalettes[currentTheme] || themePalettes.cyan;
+
+                const slug = rawName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'mi-negocio';
+                document.querySelectorAll('.js-preview-url').forEach(el => {
+                    el.textContent = `webexpress.app/${slug}`;
+                });
+
+                const surfaceClass = isDarkPreview ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900';
+                const cardClass = isDarkPreview ? 'bg-slate-800/90 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-800';
+                const subTextClass = isDarkPreview ? 'text-slate-400' : 'text-slate-500';
+                const titleColor = isDarkPreview ? 'text-white' : theme.accentText;
+
+                // 1. Render Laptop (Hero con imagen demo real + tarjetas con foto e íconos)
+                if (laptopScreen) {
+                    laptopScreen.className = `rounded-lg overflow-hidden transition-colors duration-300 ${surfaceClass}`;
+                    laptopScreen.innerHTML = `
+                        <div class="${theme.header} px-3 py-1.5 flex items-center justify-between text-white">
+                            <span class="text-[10px] font-bold flex items-center gap-1 truncate">${design.icon} ${safeName}</span>
+                            <span class="text-[9px] opacity-90 shrink-0">${design.nav}</span>
+                        </div>
+                        <div class="relative h-24 overflow-hidden bg-gradient-to-r ${theme.heroGrad}">
+                            <img src="${design.heroImg}" alt="Portada ${safeName}" class="w-full h-full object-cover opacity-55" onerror="this.style.display='none'">
+                            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-transparent p-3 flex items-center justify-between gap-2">
+                                <div class="text-left min-w-0">
+                                    <span class="inline-flex items-center gap-1 text-[8px] uppercase tracking-wider font-bold text-cyan-300">${svgIcons.star} ${design.heroLabel}</span>
+                                    <h3 class="text-sm font-display font-extrabold text-white truncate">${safeName}</h3>
+                                    <p class="text-[10px] text-slate-200 truncate">${customTag}</p>
+                                </div>
+                                <span class="shrink-0 inline-flex items-center gap-1 text-[8px] font-bold px-2 py-1 rounded-full bg-slate-950/75 text-white border border-white/25 backdrop-blur-sm">${svgIcons.clock} ${design.badge}</span>
+                            </div>
+                        </div>
+                        <div class="p-2.5">
+                            <div class="grid grid-cols-3 gap-2">
+                                ${design.items.map(item => `
+                                    <div class="rounded-lg border overflow-hidden text-left ${cardClass}">
+                                        <div class="relative h-11 bg-slate-800 overflow-hidden">
+                                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                                            <span class="absolute top-1 left-1 text-[7px] font-bold px-1 py-0.5 rounded border backdrop-blur-sm ${theme.badgeBg}">${item.icon} ${item.tag}</span>
+                                        </div>
+                                        <div class="p-1.5">
+                                            <p class="text-[9px] font-bold leading-tight truncate">${item.name}</p>
+                                            <p class="mt-0.5 text-[9px] font-mono font-extrabold ${titleColor}">${item.price}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="mt-2 flex items-center justify-between gap-2 pt-1.5 border-t ${isDarkPreview ? 'border-slate-800' : 'border-slate-100'}">
+                                <span class="text-[9px] ${subTextClass} inline-flex items-center gap-1 truncate">${svgIcons.pin} ${design.address}</span>
+                                <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-waGreen text-slate-950 text-[9px] font-extrabold shadow">
+                                    ${svgIcons.wa} ${design.cta}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 2. Render Tablet (Banner con foto + mini tarjetas con miniatura e íconos)
+                if (tabletScreen) {
+                    tabletScreen.className = `rounded-2xl overflow-hidden transition-colors duration-300 ${surfaceClass}`;
+                    tabletScreen.innerHTML = `
+                        <div class="${theme.header} px-3 py-1.5 flex items-center justify-between text-white">
+                            <span class="text-xs font-bold">☰</span>
+                            <span class="text-[10px] font-bold truncate px-2">${design.icon} ${safeName}</span>
+                            <span class="text-xs font-bold">⋮</span>
+                        </div>
+                        <div class="relative h-16 overflow-hidden bg-gradient-to-r ${theme.heroGrad}">
+                            <img src="${design.heroImg}" alt="Portada ${safeName}" class="w-full h-full object-cover opacity-60" onerror="this.style.display='none'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent p-2 flex flex-col justify-end text-left">
+                                <span class="inline-flex items-center gap-1 text-[8px] font-bold text-cyan-300">${svgIcons.clock} ${design.badge}</span>
+                                <h3 class="text-xs font-display font-extrabold text-white truncate">${safeName}</h3>
+                            </div>
+                        </div>
+                        <div class="p-2.5 text-center">
+                            <p class="text-[9px] ${subTextClass} truncate">${customTag}</p>
+                            <div class="mt-2 space-y-1.5 text-left">
+                                ${design.items.slice(0, 2).map(item => `
+                                    <div class="flex items-center gap-2 rounded-lg border p-1.5 ${cardClass}">
+                                        <div class="w-8 h-8 rounded-md overflow-hidden bg-slate-800 shrink-0 relative">
+                                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                                        </div>
+                                        <div class="min-w-0 flex-1">
+                                            <p class="text-[9px] font-bold truncate">${item.icon} ${item.name}</p>
+                                            <p class="text-[9px] font-mono font-extrabold ${titleColor}">${item.price}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <p class="mt-1.5 text-[8px] ${subTextClass} inline-flex items-center justify-center gap-1 truncate max-w-full">${svgIcons.pin} ${design.address}</p>
+                            <div class="mt-2 space-y-1">
+                                <span class="block w-full py-1.5 rounded-lg ${theme.btnBg} text-white text-[9px] font-bold">Ver catálogo completo</span>
+                                <span class="inline-flex items-center justify-center gap-1 w-full py-1.5 rounded-full bg-waGreen text-slate-950 text-[9px] font-extrabold shadow">${svgIcons.wa} ${design.cta}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 3. Render Smartphone (Mobile-first con imagen demo, íconos y CTA)
+                if (phoneScreen) {
+                    phoneScreen.className = `rounded-[1.4rem] overflow-hidden transition-colors duration-300 ${surfaceClass}`;
+                    phoneScreen.innerHTML = `
+                        <div class="${theme.header} px-3 py-1.5 flex items-center justify-between text-white">
+                            <span class="text-[10px] font-bold">☰</span>
+                            <span class="text-[9px] font-bold uppercase">${design.icon} Móvil</span>
+                            <span class="text-[10px] font-bold">★</span>
+                        </div>
+                        <div class="relative h-14 overflow-hidden bg-gradient-to-r ${theme.heroGrad}">
+                            <img src="${design.heroImg}" alt="Portada ${safeName}" class="w-full h-full object-cover opacity-65" onerror="this.style.display='none'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 to-transparent flex items-end p-2">
+                                <h3 class="text-xs font-display font-extrabold text-white truncate">${safeName}</h3>
+                            </div>
+                        </div>
+                        <div class="p-2.5 text-center">
+                            <p class="text-[9px] ${subTextClass} truncate">${customTag}</p>
+                            <div class="mt-1.5 space-y-1 text-left">
+                                ${design.items.slice(0, 2).map(item => `
+                                    <div class="flex items-center gap-1.5 rounded-md border p-1 ${cardClass}">
+                                        <img src="${item.img}" alt="${item.name}" class="w-6 h-6 rounded object-cover shrink-0 bg-slate-800" onerror="this.style.display='none'">
+                                        <span class="text-[8px] font-bold truncate flex-1">${item.name}</span>
+                                        <span class="text-[8px] font-mono font-extrabold shrink-0 ${titleColor}">${item.price}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <p class="mt-1.5 text-[8px] ${subTextClass} inline-flex items-center justify-center gap-1 truncate max-w-full">${svgIcons.pin} ${design.address}</p>
+                            <div class="mt-1.5 space-y-1">
+                                <span class="block w-full py-1 rounded-md ${theme.btnBg} text-white text-[9px] font-bold">Ver servicios</span>
+                                <span class="inline-flex items-center justify-center gap-1 w-full py-1 rounded-full bg-waGreen text-slate-950 text-[9px] font-extrabold shadow">${svgIcons.wa} WhatsApp</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            if (nameInput) nameInput.addEventListener('input', renderDevicePreviews);
+            if (categorySelect) categorySelect.addEventListener('change', renderDevicePreviews);
+            if (taglineInput) taglineInput.addEventListener('input', renderDevicePreviews);
+
+            document.querySelectorAll('.js-theme-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentTheme = btn.dataset.theme;
+                    document.querySelectorAll('.js-theme-btn').forEach(b => {
+                        b.classList.remove('ring-2', 'ring-white', 'ring-offset-2', 'ring-offset-slate-900');
+                        b.classList.add('opacity-75');
+                    });
+                    btn.classList.add('ring-2', 'ring-white', 'ring-offset-2', 'ring-offset-slate-900');
+                    btn.classList.remove('opacity-75');
+                    renderDevicePreviews();
+                });
+            });
+
+            if (toggleDarkBtn) {
+                toggleDarkBtn.addEventListener('click', () => {
+                    isDarkPreview = !isDarkPreview;
+                    toggleDarkBtn.textContent = isDarkPreview ? '☀️ Cambiar fondo: Claro / Oscuro' : '🌙 Cambiar fondo: Claro / Oscuro';
+                    renderDevicePreviews();
+                });
+            }
+
+            renderDevicePreviews();
+
+            // Toast notification helper
+            let toastTimer = null;
+            function showToast(message) {
+                const toast = document.getElementById('toastNotification');
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.remove('opacity-0', 'pointer-events-none');
+                toast.classList.add('opacity-100');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0', 'pointer-events-none');
+                }, 3000);
+            }
+
+            // 2. CONSTRUCTOR DE MENSAJE COMPLETO DEL FORMULARIO A WHATSAPP
+            const waOrderForm = document.getElementById('waOrderForm');
+            if (waOrderForm) {
+                waOrderForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const clientName = document.getElementById('clientName').value.trim();
+                    const businessType = document.getElementById('businessType').value.trim();
+                    const planChoice = document.getElementById('planChoice').value;
+                    const paymentCurrency = document.getElementById('paymentCurrency').value;
+                    const materialReady = document.getElementById('materialReady').value;
+                    const extraNotes = document.getElementById('extraNotes').value.trim();
+
+                    if (!clientName || !businessType) {
+                        showToast('Por favor completa tu nombre y el rubro de tu negocio.');
+                        return;
+                    }
+
+                    const lines = [
+                        `Hola Benner, quiero reservar mi cupo hoy desde el formulario de Web Express:`,
+                        `👤 Nombre: ${clientName}`,
+                        `🏪 Negocio: ${businessType}`,
+                        `📦 Plan elegido: ${planChoice}`,
+                        `💳 Modalidad de pago: ${paymentCurrency}`,
+                        `📸 Material (fotos/datos): ${materialReady}`
+                    ];
+                    if (extraNotes) lines.push(`📝 Detalles adicionales: ${extraNotes}`);
+
+                    const waUrl = `https://wa.me/51990085118?text=${encodeURIComponent(lines.join('\n'))}`;
+                    showToast('Abriendo WhatsApp con toda tu información...');
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            // 3. COPIAR NÚMERO DE YAPE
+            const copyYapeBtn = document.getElementById('copyYapeBtn');
+            if (copyYapeBtn) {
+                copyYapeBtn.addEventListener('click', async () => {
+                    const numberToCopy = '990085118';
+                    let copied = false;
+                    if (navigator.clipboard && window.isSecureContext) {
+                        try { await navigator.clipboard.writeText(numberToCopy); copied = true; } catch (_) { copied = false; }
+                    }
+                    if (!copied) {
+                        try {
+                            const tempInput = document.createElement('textarea');
+                            tempInput.value = numberToCopy;
+                            tempInput.setAttribute('readonly', '');
+                            tempInput.style.position = 'fixed';
+                            tempInput.style.opacity = '0';
+                            document.body.appendChild(tempInput);
+                            tempInput.select();
+                            tempInput.setSelectionRange(0, 99999);
+                            copied = document.execCommand('copy');
+                            document.body.removeChild(tempInput);
+                        } catch (_) { copied = false; }
+                    }
+                    if (copied) {
+                        copyYapeBtn.textContent = '¡Copiado!';
+                        showToast('Número de Yape (990 085 118) copiado al portapapeles.');
+                        setTimeout(() => { copyYapeBtn.textContent = 'Copiar'; }, 2200);
+                    } else {
+                        showToast('Número de Yape: 990 085 118');
+                    }
+                });
+            }
+
+            // 4. ACORDEÓN DE PREGUNTAS FRECUENTES
+            const faqTriggers = document.querySelectorAll('.js-faq-trigger');
+            faqTriggers.forEach((trigger) => {
+                trigger.addEventListener('click', () => {
+                    const parent = trigger.parentElement;
+                    const content = parent.querySelector('.js-faq-content');
+                    const icon = trigger.querySelector('.js-faq-icon');
+                    const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+                    faqTriggers.forEach((other) => {
+                        if (other !== trigger) {
+                            other.setAttribute('aria-expanded', 'false');
+                            const otherContent = other.parentElement.querySelector('.js-faq-content');
+                            const otherIcon = other.querySelector('.js-faq-icon');
+                            if (otherContent) otherContent.classList.add('hidden');
+                            if (otherIcon) otherIcon.classList.remove('rotate-45');
+                        }
+                    });
+
+                    trigger.setAttribute('aria-expanded', String(!isExpanded));
+                    if (content) content.classList.toggle('hidden', isExpanded);
+                    if (icon) icon.classList.toggle('rotate-45', !isExpanded);
+                });
+            });
+
+            // 5. ANIMACIONES GSAP + SCROLLTRIGGER
+            window.addEventListener('load', () => {
+                if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+                gsap.registerPlugin(ScrollTrigger);
+
+                const mm = gsap.matchMedia();
+                mm.add('(prefers-reduced-motion: no-preference)', () => {
+                    gsap.from('.js-hero-reveal', {
+                        y: 28, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out', clearProps: 'transform,opacity'
+                    });
+                    gsap.from('.js-stagger-device', {
+                        scrollTrigger: { trigger: '#vista-previa', start: 'top 80%', once: true },
+                        y: 36, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', clearProps: 'opacity'
+                    });
+                    gsap.from('.js-stagger-benefit', {
+                        scrollTrigger: { trigger: '#beneficios', start: 'top 82%', once: true },
+                        y: 28, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power2.out', clearProps: 'transform,opacity'
+                    });
+                    gsap.from('.js-stagger-step', {
+                        scrollTrigger: { trigger: '#como-funciona', start: 'top 82%', once: true },
+                        y: 28, opacity: 0, duration: 0.65, stagger: 0.12, ease: 'power2.out', clearProps: 'transform,opacity'
+                    });
+                    gsap.utils.toArray('.js-reveal-up').forEach((el) => {
+                        gsap.from(el, {
+                            scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+                            y: 28, opacity: 0, duration: 0.7, ease: 'power2.out', clearProps: 'transform,opacity'
+                        });
+                    });
+                    gsap.to('.js-parallax-grid', {
+                        yPercent: -10, ease: 'none',
+                        scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1 }
+                    });
+                    gsap.to('.js-parallax-bg-slow', {
+                        yPercent: 18, ease: 'none',
+                        scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.5 }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
